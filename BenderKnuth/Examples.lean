@@ -68,4 +68,12 @@ example : (List.range 4).map (wt (toggle 2 ex_pat)) = [0, 1, 0, 2] := by decide
 example : (List.range 6).map (wt (toggle 2 ex_pat)) =
     (List.range 6).map (wt ex_pat ∘ Equiv.swap 2 3) := by decide
 
+#eval (List.range 2).map (upper (toggle 2 ex_pat) 2)   -- expect [2, 1]
+#eval (List.range 2).map (lower (toggle 2 ex_pat) 2)   -- expect [1, 0]
+
+example : (List.range 2).map (upper (toggle 2 ex_pat) 2) =
+    (List.range 2).map (upper ex_pat 2) := by decide
+example : (List.range 2).map (lower (toggle 2 ex_pat) 2) =
+    (List.range 2).map (lower ex_pat 2) := by decide
+
 end BenderKnuth
