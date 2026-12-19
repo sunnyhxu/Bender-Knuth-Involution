@@ -76,4 +76,76 @@ example : (List.range 2).map (upper (toggle 2 ex_pat) 2) =
 example : (List.range 2).map (lower (toggle 2 ex_pat) 2) =
     (List.range 2).map (lower ex_pat 2) := by decide
 
+#eval (List.range 4).map (rowSum (toggle 2 ex_pat))   -- expect [0, 1, 1, 3]
+
+example : (List.range 4).map (rowSum (toggle 2 ex_pat)) = [0, 1, 1, 3] := by decide
+
+#eval (List.range 2).map fun j => (lower ex_pat 2 j, ex_pat 2 j, upper ex_pat 2 j)
+                                    -- expect [(1, 2, 2), (0, 1, 1)]
+#eval (lower ex_pat 1 0, ex_pat 1 0, upper ex_pat 1 0)              -- expect (1, 1, 2)
+#eval (lower worked_pat 1 0, worked_pat 1 0, upper worked_pat 1 0)  -- expect (1, 1, 3)
+#eval (lower bad_pat 1 0, bad_pat 1 0, upper bad_pat 1 0)           -- expect (1, 3, 2)
+
+example : ∀ k < 3, ∀ j < k, lower ex_pat k j ≤ ex_pat k j ∧
+                            ex_pat k j ≤ upper ex_pat k j := by decide
+example : ¬ (bad_pat 1 0 ≤ upper bad_pat 1 0) := by decide
+
+#eval (List.range 2).map fun j => (lower ex_pat 2 j, toggle 2 ex_pat 2 j, upper ex_pat 2 j)
+                                    -- expect [(1, 1, 2), (0, 0, 1)]
+#eval (lower ex_pat 1 0, toggle 1 ex_pat 1 0, upper ex_pat 1 0)
+                                    -- expect (1, 2, 2)
+#eval (lower worked_pat 1 0, toggle 1 worked_pat 1 0, upper worked_pat 1 0)
+                                    -- expect (1, 3, 3)
+#eval (lower bad_pat 1 0, toggle 1 bad_pat 1 0, upper bad_pat 1 0)
+                                    -- expect (1, 0, 2)
+
+example : ∀ k < 3, ∀ j < k,
+    lower ex_pat k j ≤ toggle k ex_pat k j ∧ toggle k ex_pat k j ≤ upper ex_pat k j := by
+  decide
+example : ¬ (lower bad_pat 1 0 ≤ toggle 1 bad_pat 1 0) := by decide
+
+example : ∀ k < 3, ∀ j < k, upper ex_pat k j ≤ ex_pat (k + 1) j := by decide
+example : ∀ k < 3, ∀ j < k, upper bad_pat k j ≤ bad_pat (k + 1) j := by decide
+
+/-- Last entry of row 2 is negative. -/
+def neg_pat : Pat := ofRows [[], [0], [0, -1]]
+
+/-- Junk entry `x 0 0 = 5` outside the triangle. -/
+def junk_pat : Pat := ofRows [[5], [1], [3, 1]]
+
+#eval (List.range 2).map fun j => upper ex_pat 2 j + lower ex_pat 2 j   -- expect [3, 1]
+#eval (List.range 1).map fun j => upper ex_pat 1 j + lower ex_pat 1 j   -- expect [3]
+#eval upper worked_pat 1 0 + lower worked_pat 1 0                       -- expect 4
+#eval (upper neg_pat 1 0 + lower neg_pat 1 0, rowSum neg_pat 2 + rowSum neg_pat 0)
+                                    -- expect (0, -1)
+#eval (upper junk_pat 1 0 + lower junk_pat 1 0, rowSum junk_pat 2 + rowSum junk_pat 0)
+                                    -- expect (8, 4)
+
+example : ∑ j ∈ Finset.range 2, (upper ex_pat 2 j + lower ex_pat 2 j) =
+    rowSum ex_pat 3 + rowSum ex_pat 1 := by decide
+example : ∑ j ∈ Finset.range 1, (upper ex_pat 1 j + lower ex_pat 1 j) =
+    rowSum ex_pat 2 + rowSum ex_pat 0 := by decide
+example : ∑ j ∈ Finset.range 1, (upper worked_pat 1 j + lower worked_pat 1 j) =
+    rowSum worked_pat 2 + rowSum worked_pat 0 := by decide
+example : ∑ j ∈ Finset.range 1, (upper neg_pat 1 j + lower neg_pat 1 j) ≠
+    rowSum neg_pat 2 + rowSum neg_pat 0 := by decide
+example : ∑ j ∈ Finset.range 1, (upper junk_pat 1 j + lower junk_pat 1 j) ≠
+    rowSum junk_pat 2 + rowSum junk_pat 0 := by decide
+
+#eval (rowSum (toggle 2 ex_pat) 2, rowSum ex_pat 3 + rowSum ex_pat 1 - rowSum ex_pat 2)
+                                    -- expect (1, 1)
+#eval (rowSum (toggle 1 neg_pat) 1, rowSum neg_pat 2 + rowSum neg_pat 0 - rowSum neg_pat 1)
+                                    -- expect (0, -1)
+#eval (rowSum (toggle 1 junk_pat) 1, rowSum junk_pat 2 + rowSum junk_pat 0 - rowSum junk_pat 1)
+                                    -- expect (7, 3)
+
+example : rowSum (toggle 2 ex_pat) 2 = rowSum ex_pat 3 + rowSum ex_pat 1 - rowSum ex_pat 2 := by
+  decide
+example : rowSum (toggle 1 ex_pat) 1 = rowSum ex_pat 2 + rowSum ex_pat 0 - rowSum ex_pat 1 := by
+  decide
+example : rowSum (toggle 1 worked_pat) 1 =
+    rowSum worked_pat 2 + rowSum worked_pat 0 - rowSum worked_pat 1 := by decide
+example : rowSum (toggle 1 neg_pat) 1 ≠
+    rowSum neg_pat 2 + rowSum neg_pat 0 - rowSum neg_pat 1 := by decide
+
 end BenderKnuth

@@ -44,6 +44,11 @@ theorem lower_toggle {k : ℕ} (hk : 1 ≤ k) (x : Pat) (j : ℕ) :
   have h2 : k - 1 ≠ k := (Nat.sub_one_lt (Nat.one_le_iff_ne_zero.mp hk)).ne
   simp only [lower, toggle_of_ne h1, toggle_of_ne h2]
 
+/-- `toggle k` leaves the sums of rows other than `k` unchanged. -/
+theorem rowSum_toggle_of_ne {k r : ℕ} (h : r ≠ k) (x : Pat) :
+    rowSum (toggle k x) r = rowSum x r := by
+  simp only [rowSum, toggle_of_ne h]
+
 /-- `toggle k` is an involution. -/
 theorem toggle_toggle {k : ℕ} (hk : 1 ≤ k) (x : Pat) :
     toggle k (toggle k x) = x := by
