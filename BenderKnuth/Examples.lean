@@ -148,4 +148,6 @@ example : rowSum (toggle 1 worked_pat) 1 =
 example : rowSum (toggle 1 neg_pat) 1 ≠
     rowSum neg_pat 2 + rowSum neg_pat 0 - rowSum neg_pat 1 := by decide
 
+example : ∀ j < 3, toggle 2 ex_pat 3 j = ex_pat 3 j := by decide
+
 end BenderKnuth
