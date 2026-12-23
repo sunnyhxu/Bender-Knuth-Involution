@@ -60,14 +60,12 @@ theorem wt_toggle {N k : ℕ} {x : Pat} (hx : Valid N x) (hk : 1 ≤ k) (hkN : k
     rw [Function.comp_apply]
     by_cases h1 : i = m + 1
     · rw [h1, Equiv.swap_apply_left]
-      change rowSum (toggle (m + 1) x) (m + 1) - rowSum (toggle (m + 1) x) m =
-        rowSum x (m + 1 + 1) - rowSum x (m + 1)
+      simp only [wt]
       rw [hE1, rowSum_toggle_of_ne (Nat.succ_ne_self m).symm]
       ring
     · by_cases h2 : i = m + 1 + 1
       · rw [h2, Equiv.swap_apply_right]
-        change rowSum (toggle (m + 1) x) (m + 1 + 1) - rowSum (toggle (m + 1) x) (m + 1) =
-          rowSum x (m + 1) - rowSum x m
+        simp only [wt]
         rw [rowSum_toggle_of_ne (Nat.succ_ne_self (m + 1)), hE1]
         ring
       · rw [Equiv.swap_apply_of_ne_of_ne h1 h2]
@@ -75,8 +73,7 @@ theorem wt_toggle {N k : ℕ} {x : Pat} (hx : Valid N x) (hk : 1 ≤ k) (hkN : k
         | zero => rfl
         | succ r =>
           have hr : r ≠ m + 1 := fun h => h2 (by rw [h])
-          change rowSum (toggle (m + 1) x) (r + 1) - rowSum (toggle (m + 1) x) r =
-            rowSum x (r + 1) - rowSum x r
+          simp only [wt]
           rw [rowSum_toggle_of_ne h1, rowSum_toggle_of_ne hr]
 
 end BenderKnuth

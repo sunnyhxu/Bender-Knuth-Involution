@@ -150,4 +150,20 @@ example : rowSum (toggle 1 neg_pat) 1 ≠
 
 example : ∀ j < 3, toggle 2 ex_pat 3 j = ex_pat 3 j := by decide
 
+#eval (List.range 6).map (rot 3)    -- expect [0, 2, 3, 4, 1, 5]
+
+example : (List.range 5).map (rot 2) = [0, 2, 3, 1, 4] := by decide
+example : toRows 3 (promo 2 ex_pat) = [[], [2], [2, 0], [2, 1, 0]] := by decide
+example : Interlace 3 (promo 2 ex_pat) := by decide
+example : (List.range 5).map (wt (promo 2 ex_pat)) = [0, 2, 0, 1, -3] := by decide
+example : (List.range 5).map (wt (promo 2 ex_pat)) =
+    (List.range 5).map (wt ex_pat ∘ rot 2) := by decide
+example : toRows 3 (unpromo 2 (promo 2 ex_pat)) = toRows 3 ex_pat := by decide
+example : toRows 3 (promo 2 (unpromo 2 ex_pat)) = toRows 3 ex_pat := by decide
+
+example : rot 4 0 = 0 := by decide
+example : ∀ i < 8, 5 < i → rot 4 i = i := by decide
+example : rot 4 5 = 1 := by decide
+example : ∀ i < 8, 1 ≤ i → i ≤ 4 → rot 4 i = i + 1 := by decide
+
 end BenderKnuth

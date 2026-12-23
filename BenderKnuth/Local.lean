@@ -13,7 +13,8 @@ theorem toggle_of_ne {k r : ℕ} (h : r ≠ k) (x : Pat) (j : ℕ) :
     toggle k x r j = x r j := by
   simp [toggle, h]
 
-/-- `toggle k` leaves entries outside the triangle unchanged. -/
+/-- `toggle k` leaves entries with `k ≤ j` unchanged in every row,
+    including all padding beyond the end of row `k`. -/
 theorem toggle_of_le {k j : ℕ} (h : k ≤ j) (x : Pat) (r : ℕ) :
     toggle k x r j = x r j := by
   simp [toggle, not_lt.mpr h]
